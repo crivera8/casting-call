@@ -4,6 +4,44 @@ All changes below are to `index.html`. Until 2026-10-28 it was the build that ke
 web search; since then it is the Bedrock build, which answers from Claude's general knowledge
 (see that entry). It was called `casting-call.html` until 2026-10-06.
 
+## 2026-11-30: "AI assistant" is now "AI agent" (ALL-06)
+
+Vanessa asked on Oct 29 that the tools say "AI agent" instead of "AI assistant" (tracker item
+ALL-06). In `index.html`, "AI assistant" became "AI agent" in five places. Wording only; nothing
+else changed. The reasoning is in `decision-rules-log.md` (R27, and a revision note on R5).
+
+What people can see (three places):
+
+- The intro under the title: "Every AI assistant has a director…" is now "Every AI agent has a director…".
+- "Why bother with any of this?": "AI assistants sit in the middle of everyday work" is now "AI agents sit in the middle of everyday work".
+- On the "How this tool works" page, in the folded section "Where the content comes from in the first place": "makes an AI assistant worth assessing at all" is now "makes an AI agent worth assessing at all".
+
+What Claude is told (two places, not shown on the page):
+
+- The instructions to Claude: "the product is the AI assistant (for example, Amazon's Alexa…" is now "the product is the AI agent (for example, Amazon's Alexa…".
+- The line sent with every lookup: "Product (an AI assistant, agent or chatbot): " is now "Product (an AI agent, agent or chatbot): ".
+
+Left as it was on purpose, as ALL-06 says: the instructions' sentence "This tool only assesses
+AI assistants, agents and chatbots".
+
+Checks done: the file was searched for every spelling of "AI assistant" (capitals, hyphens,
+non-breaking spaces, split across tags); one is left, the sentence above. A line-by-line
+comparison with the file before showed exactly five changed lines. The page's script still
+parses, tag counts are unchanged, and a headless browser (desktop width, local copy) got through
+the opening notice, Path A, Option A and the "How this tool works" page with no script errors,
+and showed the new wording in all three visible places.
+
+NOT done: the lookup that ALL-06 asks for after a change to Claude's instructions. It could not
+be run from the place this change was made (the lookup address could not be reached), so it is
+not known whether the reworded instructions still give the same kind of answer. That check is
+still owed (see open item 56 in the decision-rules log). Only desktop width was looked at.
+
+`index.html` before this change: 178634 bytes, SHA-256 `36cf8986133a80f7ee53509ac36a869c8a8169bb8089fea5152f41eb7f21a22e`.
+`index.html` after this change: 178614 bytes, SHA-256 `827406499cb90dbef1658b910092bff087d34a82632089270da504aa6a7afb23`.
+(The "before" file is the one in the repo; it does not match the SHA at the end of the 2026-10-29
+entry, so there are changes between that entry and this one that the changelog does not record.
+See open item 57.)
+
 ## 2026-10-29 (third change): "stays in this browser"
 
 In the opening notice's "On the data you put in", "what you type stays in this conversation"

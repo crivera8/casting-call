@@ -1,7 +1,7 @@
 # Casting Call: decision rules log
 
 **Scope:** Path A ("Bring an AI on stage"), Option A ("Have Claude look it up"); since Oct 12 also the design studio (Path B), blank readings, and the wording of the essay and notices. **Since Oct 28 (R25), lookups answer from Claude's general knowledge through the project's Bedrock endpoint; rules below that describe a web search, sources or links are kept as history and marked.**
-**Started:** Oct 8, 2026. **Last updated:** Oct 29, 2026 (R23 revised). Rules are numbered in the order they were decided, so the list in force skips the superseded ones, which are kept further down as history.
+**Started:** Oct 8, 2026. **Last updated:** Nov 30, 2026 (R27, R5 revised). Rules are numbered in the order they were decided, so the list in force skips the superseded ones, which are kept further down as history.
 
 ---
 
@@ -73,6 +73,7 @@ These are the rules the main page follows. Where a line says "Revised Oct 9, 202
 - **Now also the main guard against scoring the wrong product.** The official-site check that used to catch this is removed (R14); R5 and the query wording in R8 are what is left.
 - **Limit:** Names shared by *other AI products from different makers* may still be scored as the wrong product, and nothing else will catch it. The person should check that the name and description that come back match the product they meant.
 - **Revised Oct 9, 2026:** the earlier limit said such names "may still need the person to paste the official link." The link is no longer used to check anything.
+- **Revised Nov 30, 2026 (R27):** the instructions now say "the AI agent is the product" where they said "the AI assistant", and each lookup's line reads "Product (an AI agent, agent or chatbot)". The opening sentence, "This tool only assesses AI assistants, agents and chatbots", is unchanged on purpose. The heading above is unchanged.
 
 ### R6. Capitalization does not matter
 
@@ -379,6 +380,37 @@ These are the rules the main page follows. Where a line says "Revised Oct 9, 202
 - **Not checked:** the real endpoint's limit and whether it sends `Retry-After` (open item 54).
 - **Main page after this change:** `index.html`, 177243 bytes, SHA-256 `a491dfbcbb8ffe08d36d3b608667dd09ed8886209704fb2012290607e3c9618b`.
 
+### R27. The tool says "AI agent", not "AI assistant" (ALL-06)
+
+- **Rule:** Wherever the page or its instructions to Claude said "AI assistant", they now say "AI agent". One sentence is kept as it was: "This tool only assesses AI assistants, agents and chatbots", in the instructions to Claude.
+- **Why:** Vanessa asked for it on Oct 29 (tracker item ALL-06, prioritized high, difficulty Easy). The tracker item gives no reason for the wording itself, only that the Figure Creation Agent already does not use the term. [Authors: add their reason here if it should be on record.] The exception is part of the same request: that sentence names all three kinds of product the tool accepts, and a literal swap would make it read "AI agents, agents and chatbots".
+- **What changed (five places in `index.html`, wording only):**
+
+  | Where | Before | After |
+  | --- | --- | --- |
+  | Intro under the title | Every AI assistant has a director… | Every AI agent has a director… |
+  | "Why bother with any of this?" | …AI assistants sit in the middle of everyday work… | …AI agents sit in the middle of everyday work… |
+  | How this tool works, folded section "Where the content comes from in the first place" | …makes an AI assistant worth assessing at all. | …makes an AI agent worth assessing at all. |
+  | Instructions to Claude | …the product is the AI assistant (for example, Amazon's Alexa… | …the product is the AI agent (for example, Amazon's Alexa… |
+  | The line sent with each lookup | Product (an AI assistant, agent or chatbot): | Product (an AI agent, agent or chatbot): |
+
+- **Enforced by:** the page's text and, for the last two rows, the instructions to Claude. The first is read by people; the last two are an instruction to Claude only, so the page cannot guarantee how Claude treats the new word.
+- **Instructions to Claude changed:** yes, two of the five (rows 4 and 5). No scoring, code, limit, output format or other prompt text changed.
+- **Checks performed (Nov 30, 2026):**
+  - The edited file was searched for "AI assistant" with capitals ignored, hyphens or spaces between the words, non-breaking spaces, a period-separated "A.I.", and the words split across tags or lines: one match, the kept sentence.
+  - The edited file was compared line by line with the repo's `index.html`: five lines differ, the line count is the same, and the size fell by 20 bytes (five swaps of "assistant" for "agent").
+  - The copy of the page read back from the hosted artifact is byte-identical to the edited file.
+  - The page's script parses (`node --check`) and the counts of `div`, `details`, `p` and `section` tags match the original.
+  - In a headless Chromium browser (desktop width 1000 px, local copy): the opening notice, "I understand — enter", Path A, Option A, the lookup panel and the "Look it up" button all appeared; the new intro wording was visible; the new "Why bother" wording was visible once past the opening notice; the "How this tool works" page opened, the folded section opened, and the new sentence was visible; there were no script errors or console errors; no "AI assistant" was in the text shown on the page.
+- **Not measured:**
+  - **No lookup was run after the instructions to Claude changed.** ALL-06 asks for one. The sandbox this was made in could not reach the lookup address (`gendairesearch.com` did not resolve), and the hosted preview page is not expected to reach it either. Nothing here says whether the output is unchanged.
+  - Whether the new word changes what Claude returns, for any product. An earlier edit to the instructions (CC-13) shifted one product's adaptiveness reading from 1 of 10 to 7 of 10, so a wording change to the instructions is not assumed harmless.
+  - Path B (the design studio) and the manual sheet were not clicked through beyond the page loading without errors.
+  - Phone width, other browsers, and the live hosted site (the edited file is not deployed there).
+  - The landing page. ALL-06 also covers it, but it is not in this repo and was not looked at.
+- **Left alone on purpose:** the sentence "This tool only assesses AI assistants, agents and chatbots"; the word "assistant" without "AI" before it (for example "A scheduling assistant…" in the essay, "Alexa voice assistant" in the instructions, and reference titles such as "personal digital assistants"); older log entries that quote the old wording (R5, R8 and the changelog), which stay as history.
+- **File after this change:** `index.html`, 178614 bytes, SHA-256 `827406499cb90dbef1658b910092bff087d34a82632089270da504aa6a7afb23` (before: 178634 bytes, `36cf8986133a80f7ee53509ac36a869c8a8169bb8089fea5152f41eb7f21a22e`).
+
 ## How each marker is judged (unchanged framework)
 
 These are judgment calls applied consistently, not a database lookup. In Option A, Claude makes them; in Option B, the person types and Claude judges on leaving the field (pronouns are the exception: a simple text match, no judgment).
@@ -509,6 +541,10 @@ Each of these was in force at one time. They are kept so the reasoning is not lo
 53. **Real-Claude checks for R25, waiting on IT's endpoint (Oct 28).** Run Siri and Alexa (recognized), Stan and Poke (not recognized in CC-22) and a made-up name; confirm Stan, Poke and the made-up name get the not-recognized note and no scores, and that Siri's and Alexa's designer, organization-diversity and adaptiveness rows still show. Also worth re-running the stability tests: every earlier one used a web search, so scores from general knowledge are not directly comparable.
 54. **Ask IT about the endpoint's rate limit (Oct 29, R26).** Does it count per IP address? If so, people on one network (a home router, a campus or office) share one allowance, and the design studio sends up to three calls per entry. Also: what is the limit, and does a 429 carry a `Retry-After` header? The page's pauses (4 to 6 seconds before one retry, 30 seconds after a second busy reply) are guesses until then. Vanessa's report of readings often failing on one home Wi-Fi (Oct 28) fits busy errors, but only the server logs for that session can confirm it.
 55. **The page scrolls sideways a little at phone width (found Oct 29, not yet fixed).** At 390 px the page is 409 px wide because the essay's citations are set not to wrap (`.essay .cite { white-space: nowrap; }`), and one long citation runs past the edge. Present before CC-26 as well. A one-line fix is to let citations wrap on narrow screens; not done, because it was outside CC-27.
+56. **The lookup check after the ALL-06 wording change has not been run (Nov 30, 2026, R27).** Run one lookup (Siri or Alexa, which have earlier results to compare with) on the live site once the edited file is deployed, and confirm the answer parses, every section fills in, there is no "cut off" note, and the codes match the earlier runs. If the codes move, repeat enough runs to tell wording from chance, as was done for CC-13.
+57. **The changelog and the file do not line up (found Nov 30, 2026).** The last changelog entry (2026-10-29, third change) gives SHA-256 `25a4ea9c…`; the repo's `index.html` before R27 was `36cf8986…` (178634 bytes). At least one change between those two is not in the changelog. Someone who knows what changed after Oct 29 should add it, or the entry above should say it is the first to be logged since.
+58. **ALL-06 is not finished everywhere.** It also covers the landing page, which is not in this repo; its part 2 (the added sentence) was marked done on Oct 30, but the "AI agent" wording on the landing page was not looked at here. The instruction to re-run one lookup is still open (item 56).
+59. **"Product (an AI agent, agent or chatbot)" now repeats the word "agent".** It was a literal swap. Whether to reword it to "an AI agent or chatbot" is for the authors; a change to this line is a change to what Claude is sent, so it would need the lookup check too.
 
 ---
 
@@ -864,6 +900,17 @@ Run on `variation-test-rebuilt.html` (identical to the final `index.html` apart 
 - **Word check:** "genuine" once, in Siri's confidence note (the adjective; CC-16, untouched).
 - **Not covered:** the manual-mode voice prompt's one-word change, and Path B.
 
+### ALL-06 wording check (Nov 30, 2026)
+
+No live lookups were run. Page checks only, on a local copy in headless Chromium at desktop width, with no simulated endpoint:
+
+- **Search of the file:** 6 matches for "AI assistant" before, 1 after (the kept sentence, in the instructions to Claude). No spelling variants found.
+- **Line-by-line comparison with the repo's file:** 5 lines differ; line count identical; 20 bytes smaller, as expected.
+- **Hosted copy against the edited file:** identical (SHA-256 `827406499cb90dbef1658b910092bff087d34a82632089270da504aa6a7afb23`).
+- **Script and markup:** the page's one inline script parses; `div` 166/166, `details` 12/12, `p` 100/100, `section` 10/10 opening and closing tags, same as before.
+- **Click-through:** opening notice, Path A, Option A, lookup panel and "Look it up" button appeared; intro, "Why bother" and the folded "Where the content comes from" sentence each showed the new wording; zero script or console errors.
+- **Not run:** the lookup, Path B, the manual sheet, phone width, any browser but Chromium (open items 56 and 57).
+
 ---
 
 ## Considered, not built
@@ -898,6 +945,12 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 - **Readings that start blank and are left out of the score (tried Oct 12, 2026, removed the same day, then restored with the original scoring).** The first version left a blank out of the score. That changed Path A's scoring for an untouched tone or task reading (one feminine job with the tone untouched scored +50 originally and +100 with the change). The user decided not to change the original author's scoring, so it was removed. It was restored the same day with a blank counting exactly as the old default did, so scoring and results are unchanged (R21). Whether a blank should instead be left out is open item 43.
 
 - **An instruction to Claude to describe only what can be observed and make no statements about designers' intent (built, applied and tested Oct 13, removed before shipping).** It fixed nothing observed (Claude's text had no intent wording in 60 lookups) and shifted scores: Alexa's adaptiveness read "unclear" in 7 of 10 control runs against 1 of 10, and some technical tasks were coded neutral instead of masculine. It conflicted with leaving the original scoring alone. The page's own labels were the whole problem, and they were fixed by wording edits (R22). The sentence's text is recorded under R22.
+- Changing the sentence "This tool only assesses AI assistants, agents and chatbots" as well (declined; ALL-06 keeps it, and the swap would read "AI agents, agents and chatbots", R27).
+- Changing the word "assistant" where "AI" does not come before it, such as "A scheduling assistant…" in the essay (not asked for; left alone).
+- Changing reference titles that contain "assistants" (never changed; they are other people's titles).
+- Rewording the lookup line to "an AI agent or chatbot" so "agent" is not said twice (undecided, open item 59).
+- Rewriting older log and changelog entries that quote "AI assistant" (they record what was true then; kept as history).
+- Running the check lookup straight against Anthropic's API instead of the project's endpoint (not built: it would not test the endpoint, the model or the settings the tool really uses).
 
 ---
 
@@ -987,13 +1040,14 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 | 79 | CC-27 click-through check recorded (test copy with a simulated endpoint): every busy, connection, cool-down and recovery note read off the page as intended, at desktop and phone widths; open item 55 added (sideways scroll at phone width from a non-wrapping essay citation, present before CC-26) | R26 |
 | 80 | Opening notice: bold data line restored as the first paragraph ("Information you enter into these tools (e.g., your responses, conversations, and the figures produced) may be saved. What you enter is processed by Anthropic's Claude."); sign-in sentence and model-training paragraph still removed | R23 (revised) |
 | 81 | Opening notice, "On the data you put in": "what you type stays in this conversation" became "what you type stays in this browser" | R23 (revised) |
+| 82 | "AI assistant" became "AI agent" in the intro, the "Why bother" paragraph, the "How this tool works" folded section, the instructions to Claude and the line sent with each lookup; the sentence "This tool only assesses AI assistants, agents and chatbots" kept as it was. Page checked in a headless browser with no errors; the lookup check after the change to Claude's instructions not yet run (open item 56); `index.html` 178634 to 178614 bytes | R27, R5 |
 
 ---
 
 ## Summary of the decision rules
 
 - One lookup is one request to the project's Bedrock endpoint, answered from Claude's general knowledge with no web search and no links; if Claude doesn't recognize the product, nothing is scored and the manual sheet opens (R25).
-- The product is assumed to be an AI assistant, agent or chatbot, and names are not case-sensitive (R5, R6).
+- The product is assumed to be an AI assistant, agent or chatbot (the instructions' own sentence keeps that wording; elsewhere the tool says "AI agent", R27), and names are not case-sensitive (R5, R6).
 - Temperature is 0 on every call (R7).
 - At most three tasks: the most prominent first, no overlaps (R2, R12).
 - Voice: if the product has one default voice, code it and say others exist; if there is no single default, say "varies" (it scores as neutral) (R10).
