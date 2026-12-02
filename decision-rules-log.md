@@ -1,7 +1,7 @@
 # Casting Call: decision rules log
 
 **Scope:** Path A ("Bring an AI on stage"), Option A ("Have Claude look it up"); since Oct 12 also the design studio (Path B), blank readings, and the wording of the essay and notices. **Since Oct 28 (R25), lookups answer from Claude's general knowledge through the project's Bedrock endpoint; rules below that describe a web search, sources or links are kept as history and marked.**
-**Started:** Oct 8, 2026. **Last updated:** Dec 1, 2026 (R29). Rules are numbered in the order they were decided, so the list in force skips the superseded ones, which are kept further down as history.
+**Started:** Oct 8, 2026. **Last updated:** Dec 2, 2026 (R30). Rules are numbered in the order they were decided, so the list in force skips the superseded ones, which are kept further down as history.
 
 ---
 
@@ -480,6 +480,45 @@ These are the rules the main page follows. Where a line says "Revised Oct 9, 202
 - **Left alone on purpose:** the product search box, `f-name` and `d-name` (they fit); the boxes' size and the textareas' height; the sideways scroll at phone widths (open item 55); all page wording other than the example text; the tracker item (not ticked; the tracker is not in this repo).
 - **File after this change:** `index.html`, 178868 bytes, SHA-256 `7ed86d268a547b2681adc1b78bdffbae34fdf0a92877c42f9e6dd2d8e004c2e9` (before: 179217 bytes, `cc9ab8055ad5c381fde520c33fd6dc7cb5f57366a15ced9ae9477cbb1175b639`).
 
+### R30. The pronoun box reads "her", "him" and the other single pronouns (CC-30)
+
+- **Rule:** In Path A's manual sheet, the pronoun box (`f-pronouns-text`) now reads the single forms of a pronoun the same way it reads "she" and "he". On leaving the box, the Gender coding dropdown and the note beside it are set from the typed text by a plain word match in `guessCode`, with no call to Claude. The words are matched whole and without regard to capitals:
+
+  | Reads as | Words |
+  | --- | --- |
+  | She / her | she, her, hers, herself, and "she/her" |
+  | He / him | he, him, his, himself, and "he/him" |
+  | They / them | they, them, their, theirs, themself, themselves, and "they/them" |
+  | It | it, its, itself |
+  | None used / unspecified | "no pronoun", "none used", "unspecified" (unchanged) |
+
+  Anything else still reads as "Not sure" with the note "Couldn't tell from this — set it yourself". The checks run in the same order as before (she/her, he/him, they/them, it, none), and the first one that matches decides.
+- **Why:** Elizabeth Sullivan reported on Oct 28 that typing just "her" or "him" in the pronoun box was not recognized as a pronoun, while "she" and "she/her" worked (her Casting Call item 1; tracker item CC-30, prioritized high on Nov 13, difficulty Easy, listed post Nov 1, Casting Call only). Before the change "her" and "him" matched none of the checks, so they fell through to "unknown" and the page showed "Not sure". The tracker records the symptom and no fix; adding the missing single forms is the smallest change that removes it. [Authors: add their reason for which words are included, and for leaving mixed entries as they were, here if it should be on record. None was given.]
+- **What changed (one file, `index.html`, 4 lines changed, none added or removed; all inside `guessCode`):**
+
+  | Check | Before | After |
+  | --- | --- | --- |
+  | she/her | `/she\/her\|\bshe\b/` | `/she\/her\|\b(she\|her\|hers\|herself)\b/` |
+  | he/him | `/he\/him\|\bhe\b/` | `/he\/him\|\b(he\|him\|his\|himself)\b/` |
+  | they/them | `/they\/them\|\bthey\b/` | `/they\/them\|\b(they\|them\|their\|theirs\|themself\|themselves)\b/` |
+  | it | `/\bit\b/` | `/\b(it\|its\|itself)\b/` |
+
+- **Enforced by:** the page's own code only. The pronoun box has never been read by Claude (the comment above `CLASSIFY_PROMPTS` says pronouns are a parsing task, not a judgment call, and the box is wired with `useLocal = true`), so no instruction to Claude is involved. Name, voice, imagery, task and manner are still read by Claude and were not touched.
+- **Instructions to Claude changed:** no.
+- **Mixed entries:** the order of the checks was left alone, so an entry with more than one pronoun reads as whichever check comes first in the code (she/her, then he/him, then they/them, then it), not as whichever pronoun is typed first: "she/they" reads as She / her, "he/they" as He / him, and "he/she" as She / her. The new words extend this: "her/him" and "his/hers" now read as She / her (they read as "Not sure" before). Whether such entries need their own rule is for the authors (open item 67).
+- **Checks performed (Dec 2, 2026; details in Test results):**
+  - Line by line against the repo's `index.html`: 4 lines differ, the line count is the same (2898), and the file grew by 90 bytes. Every changed line is inside `guessCode`.
+  - The page's inline script passes `node --check`. No CRLF; the same non-ASCII characters before and after.
+  - `guessCode` was cut out of the repo's file and of the edited file and run in Node on the same 45 typed entries: 21 changed (all from "Not sure" to a reading), 24 did not, and nothing that was recognized before reads differently now.
+  - The whole page, repo file and edited file, was loaded in jsdom (a DOM simulator, not a browser); "her", "him", "them", "its" and other entries were typed into `f-pronouns-text` and the box was left. The repo's file reproduced the report ("Not sure" and "Couldn't tell from this — set it yourself" for "her" and "him"); the edited file set She / her, He / him, They / them and It with the notes "Reads as she/her" and so on. No script errors in either.
+- **Not measured:**
+  - **The page was not run in a real browser.** The word match and the page's own event handling were tested (Node and jsdom, see above); nothing was looked at on screen, in Chromium, Firefox or Safari, on a phone, or with a screen reader. The note's wording and the dropdown's look are as before.
+  - Path B's pronoun dropdown (`d-pronouns`) was not touched and not tested; it is a dropdown with no typed text.
+  - The reporter has not confirmed (open item 68).
+  - No lookup, reading or avatar call was run; none was changed.
+- **Left alone on purpose:** the "none" phrases (so "None specified" still reads as "Not sure" when typed; open item 69), the order of the checks, the lookup's pronoun codes and instructions (`pronouns_code`), the placeholder text, all page wording, the tracker item (not ticked; the tracker is not in this repo).
+- **File after this change:** `index.html`, 178958 bytes, SHA-256 `f53e81122d3d39a4684385ef7752f4c4179877b521b21094ddf78c175e03599e` (before: 178868 bytes, `7ed86d268a547b2681adc1b78bdffbae34fdf0a92877c42f9e6dd2d8e004c2e9`).
+
 ## How each marker is judged (unchanged framework)
 
 These are judgment calls applied consistently, not a database lookup. In Option A, Claude makes them; in Option B, the person types and Claude judges on leaving the field (pronouns are the exception: a simple text match, no judgment).
@@ -621,6 +660,9 @@ Each of these was in force at one time. They are kept so the reasoning is not lo
 64. **Review the shorter examples (Dec 1, 2026, R29).** Some detail was dropped to make them fit: “it” and “he/him” from the pronouns example; “no human features” from the imagery example; the 2025 date and the technical-roles figure from the organization-diversity example; “financial modeling” from the design studio's task example; “anything customer-facing, unless someone pushes back” from the director-notes example; and “and note-taking” from the Path A task example. Whether the authors want any of it back (with a longer box, which CC-31 did not do) is theirs to say. A box that teaches the format is also a way to steer answers, so the wording is not neutral.
 65. **Two boxes have little room to spare (Dec 1, 2026, R29).** `f-name` (“e.g. Claude, Alexa, Watson”) uses 98% of its width at 1280 and 1000 px (177 of 181 px) and `d-name` (“e.g. a placeholder name is fine”) 96% at 320 px (203 of 212 px). Both fit here and were not changed. A wider font on a real device could cut them. Shortening either is a one-line change.
 66. **CC-31 has not been confirmed by the person who reported it (Dec 1, 2026, R29).** After the edited file is deployed, Elizabeth Sullivan (or another tester) should open Path A, Path A's manual sheet and the design studio on the device she used, and say whether any example is still cut off. The tracker item was not ticked, and Firefox, Safari, a real phone and larger device text sizes were not checked.
+67. **Entries with more than one pronoun read as the first match (Dec 2, 2026, R30).** "she/they" reads as She / her, "he/they" as He / him and "he/she" as She / her, because the checks run in a fixed order (she/her, he/him, they/them, it) and stop at the first match, whatever order the person typed them in. Nothing codes them as mixed or asks the person which one is meant. That was the behavior before CC-30 for those three entries and it was left as it was; the new words add "her/him" and "his/hers", which now read as She / her where they read as "Not sure" before. Whether the authors want a rule for it (a mixed code, or "Not sure") is theirs to say.
+68. **CC-30 has not been confirmed by the person who reported it (Dec 2, 2026, R30).** After the edited file is deployed, Elizabeth Sullivan (or another tester) should open Path A's manual sheet, type "her", then "him", in the pronoun box, tab out, and say whether Gender coding switches to She / her and He / him. The tracker item was not ticked, and the page was not run in a real browser here (only in jsdom).
+69. **Typed "None specified" and "none" still read as "Not sure" (Dec 2, 2026, R30).** The "none" check matches only text containing "no pronoun" (so "no pronouns" works), "none used" or "unspecified". "None specified" and a bare "none" match none of them and give "Not sure". The page's own default text "None specified" (set when the person picks Claude as the product) is written straight into the dropdown and does not go through the check, so it is not affected. Seen while testing, not changed.
 
 ---
 
@@ -1053,6 +1095,47 @@ Widths: 1280, 1000, 390, 375, 320 px. All 14 boxes that have example text, shown
 
 **Not run:** the lookup, readings and avatar calls; screenshots; Firefox and Safari engines; real phones; larger device text sizes; a screen reader; the live site (open items 64 to 66).
 
+### CC-30: the pronoun box (Dec 2, 2026, R30)
+
+- **Identity:** the repo's `index.html` is 178868 bytes, SHA-256 `7ed86d268a547b2681adc1b78bdffbae34fdf0a92877c42f9e6dd2d8e004c2e9` (the same file as after CC-31). The edited file is 178958 bytes, `f53e81122d3d39a4684385ef7752f4c4179877b521b21094ddf78c175e03599e`.
+- **Line by line:** 2898 lines before and after; 4 lines changed, 0 added, 0 removed; all four are the `guessCode` checks for she/her, he/him, they/them and it. No CRLF; the same non-ASCII characters before and after.
+- **Script:** the page's inline script passes `node --check`.
+
+**`guessCode` run in Node on 45 typed entries, repo file against edited file** (the function was cut out of each file and called with kind `pronoun`; no other part of the page ran):
+
+| Typed | Before | After |
+| --- | --- | --- |
+| her, Her, " HER ", hers, herself, Hers | unknown | fem |
+| him, HIM, his, himself | unknown | masc |
+| them, THEM, " them ", their, theirs, themself, themselves | unknown | neutral |
+| its, itself | unknown | object |
+| her/him, his/hers | unknown | fem |
+| she, she/her, he, he/him, they, they/them, it, it/its | fem, fem, masc, masc, neutral, neutral, object, object | the same |
+| she/they, he/they, he/she | fem, masc, fem | the same |
+| unspecified, no pronouns, none used | none | the same |
+| none, None specified, "", banana | unknown | the same |
+| other, there, himalaya, whether, history, theirselves | unknown | the same (whole words only) |
+
+- **Result:** 21 of the 45 entries changed, all from unknown to a reading; the other 24 are the same before and after. Asked for any other kind than `pronoun` (voice, tested), the function still returns unknown.
+- **Before the change,** "her", "him", "hers", "his", "them", "their" and "its" all gave unknown, which is the "Not sure" the reporter saw.
+- **Noted, not part of this change:** "none" and "None specified" give unknown, before and after (open item 69).
+
+**Whole page in jsdom (a DOM simulator, not a browser), repo file against edited file.** For each entry the text was put into `f-pronouns-text`, the box was left (a `blur` event), and the Gender coding dropdown (`f-pronouns`) and the note (`f-pronouns-reason`) were read:
+
+| Typed | Before: dropdown, note | After: dropdown, note |
+| --- | --- | --- |
+| her | Not sure, "Couldn't tell from this — set it yourself" | She / her, "Reads as she/her" |
+| him | Not sure, the same note | He / him, "Reads as he/him" |
+| them | Not sure, the same note | They / them, "Reads as they/them" |
+| its | Not sure, the same note | It, "Reads as it" |
+| she, he, they, it | She / her, He / him, They / them, It, with the matching notes | the same |
+| she/they | She / her | the same |
+| other, banana | Not sure, the same note | the same |
+
+- No script errors in either file. The Path B pronoun control (`d-pronouns`) is a dropdown with no typed text, so the change cannot reach it; it was not exercised.
+
+**Not run:** the page in a real browser (nothing was seen on screen, and layout was not checked); Firefox and Safari engines; real phones; a screen reader; the live site; the lookup, readings and avatar calls (open items 67 to 69).
+
 ---
 
 ## Considered, not built
@@ -1107,6 +1190,10 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 - **Keeping “e.g. scheduling and note-taking” in the Task/activity box (tried, then shortened).** It was first changed to “e.g. scheduling, note-taking”, which was still cut off at desktop width, so it became “e.g. scheduling” (R29).
 - **Judging the fit by eye on a few screens instead of measuring every box at five widths (not done).** The first two passes were by eye on the text and missed two boxes; the measurement found them.
 - **Ticking CC-31 done in the tracker (not done).** The tracker is not in this repo and the reporter has not confirmed (open item 66).
+- **Sending the pronoun box to Claude instead of fixing the word match (not built).** Setting `useLocal` to false and adding a `pronouns` reading to `CLASSIFY_PROMPTS` and `CLASSIFY_CODES` would also handle entries like "xe/xem" or "she/they". It would cost a Claude call on every entry, stop working when the daily limit is reached, and could give different answers on different runs (open item 13 is about that kind of flip in the lookup's pronoun reading). The code's own comment says pronouns are a parsing task, so the fix stays local.
+- **Giving mixed entries like "she/they" their own code (not built).** The tool has no mixed pronoun code and the framework does not say how to score one (open item 67).
+- **Adding "none specified" and "no pronouns" to the "none" check (not built).** Outside CC-30 (open item 69).
+- **Ticking CC-30 done in the tracker (not done).** The tracker is not in this repo and the reporter has not confirmed (open item 68).
 
 ---
 
@@ -1199,6 +1286,7 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 | 82 | "AI assistant" became "AI agent" in the intro, the "Why bother" paragraph, the "How this tool works" folded section, the instructions to Claude and the line sent with each lookup; the sentence "This tool only assesses AI assistants, agents and chatbots" kept as it was. Page checked in a headless browser with no errors; the lookup check after the change to Claude's instructions not yet run (open item 56); `index.html` 178634 to 178614 bytes | R27, R5 |
 | 83 | ALL-07: a small "← Back to homepage" link to https://gendairesearch.com added at the left, just above the footer's thin line, outside every screen so it shows on the opening notice, the tool and "How this tool works"; opens in the same tab; the space above the footer line 52 px to 16 px; 18 lines added to `index.html`, none removed; no script or instruction to Claude changed; 50 of 50 browser screen checks (5 widths by 10 screens, Chromium), file checks and interaction checks passed; hosted preview byte-identical; the link not yet clicked on the live site and the other tool and landing page still owed (open items 60 to 63); `index.html` 178614 to 179217 bytes | R28 |
 | 84 | CC-31: the gray example text in the boxes shortened so it fits: 11 `placeholder` texts changed in `index.html` (pronouns, voice, imagery, comportment, adaptiveness notes, designer notes, organization-diversity notes, Path A task, design studio tasks, director name, director notes); nothing else changed, script byte-identical; measured in Chromium at 5 widths by 14 boxes, cut-off boxes went from 5, 5, 6, 7, 11 to 0 at every width (the first two passes had left the Task/activity box cut off at desktop width and the director name cut off at 320 px; both fixed); hosted preview byte-identical; not seen on a real phone or in Firefox or Safari, and the reporter has not confirmed (open items 64 to 66); `index.html` 179217 to 178868 bytes | R29 |
+| 85 | CC-30: the pronoun box now reads "her", "him" and the other single forms (hers, herself, his, himself, them, their, theirs, themself, themselves, its, itself) like "she" and "he": 4 regex lines changed in `guessCode` in `index.html`, nothing else; order of checks unchanged, so "she/they" still reads as the first match; `guessCode` run on 45 entries, repo file against edited file (21 changed from "Not sure" to a reading, 24 unchanged); whole page run in jsdom, "her" and "him" now set She / her and He / him; script passes `node --check`; not run in a real browser and the reporter has not confirmed (open items 67 to 69); `index.html` 178868 to 178958 bytes | R30 |
 
 ---
 
@@ -1219,4 +1307,5 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 - The opening notice opens with a bold line saying what you enter may be saved and is processed by Anthropic's Claude; it has no sign-in or model-training paragraphs, and says lookups are handled under university agreements for AI services and aren't used to train models (R23).
 - A small "← Back to homepage" link to https://gendairesearch.com sits at the left, just above the footer line, on every screen (opening notice, tool, "How this tool works"); it opens in the same tab (R28).
 - The gray example text in each box is short enough to be read whole in its box at the widths tested (320 to 1280 px); it is only an example and nothing reads it (R29).
+- In Path A's manual sheet the pronoun box is read by the page's own word match, not by Claude: she/her/hers/herself, he/him/his/himself, they/them/their/theirs/themself/themselves and it/its/itself each read as that pronoun, whole words only; the first match wins, so mixed entries read as the first one (R30).
 - Markers and behaviors are judgment calls made by Claude, not a database lookup.

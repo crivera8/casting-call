@@ -4,6 +4,28 @@ All changes below are to `index.html`. Until 2026-10-28 it was the build that ke
 web search; since then it is the Bedrock build, which answers from Claude's general knowledge
 (see that entry). It was called `casting-call.html` until 2026-10-06.
 
+## 2026-12-02: The pronoun box now recognizes "her", "him" and other single pronouns (CC-30)
+
+Elizabeth Sullivan reported on Oct 28 that typing just "her" or "him" in the pronoun box was not
+recognized as a pronoun, while "she" and "she/her" worked (tracker item CC-30, listed for after
+Nov 1, Casting Call only). Typing "her" or "him" set Gender coding to "Not sure" with the note
+"Couldn't tell from this — set it yourself".
+
+What people see: "her", "him" and the other single forms now read the same way "she" and "he" do.
+Nothing else about the box changed.
+
+- She/her: her, hers, herself (as well as she, she/her).
+- He/him: him, his, himself (as well as he, he/him).
+- They/them: them, their, theirs, themself, themselves (as well as they, they/them).
+- It: its, itself (as well as it).
+
+How it was done: the pronoun box is read by the page itself, not by Claude, using a short list of
+word checks in `guessCode`. The words above were added to those checks, whole words only, so
+"other" or "there" do not match. The order of the checks is unchanged (she/her, then he/him, then
+they/them, then it), so mixed input such as "she/they" still reads as whichever check comes first
+(she/her), whatever order it was typed in. Whether mixed input needs its own rule is for the
+authors.
+
 ## 2026-12-01: The gray example text in the boxes no longer gets cut off (CC-31)
 
 Elizabeth Sullivan reported on Oct 28 that the gray example text that shows in a box before you

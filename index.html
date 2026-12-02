@@ -2659,10 +2659,10 @@
     if (!text) return 'unknown';
     const s = text.toLowerCase();
     if (kind === 'pronoun') {
-      if (/she\/her|\bshe\b/.test(s)) return 'fem';
-      if (/he\/him|\bhe\b/.test(s)) return 'masc';
-      if (/they\/them|\bthey\b/.test(s)) return 'neutral';
-      if (/\bit\b/.test(s)) return 'object';
+      if (/she\/her|\b(she|her|hers|herself)\b/.test(s)) return 'fem';
+      if (/he\/him|\b(he|him|his|himself)\b/.test(s)) return 'masc';
+      if (/they\/them|\b(they|them|their|theirs|themself|themselves)\b/.test(s)) return 'neutral';
+      if (/\b(it|its|itself)\b/.test(s)) return 'object';
       if (/no pronoun|none used|unspecified/.test(s)) return 'none';
     }
     return 'unknown';
