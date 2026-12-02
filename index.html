@@ -736,6 +736,20 @@
     text-align:center;
   }
 
+  /* ---------- Home link: sits just above the footer rule, on every view ---------- */
+  .home-nav{ margin: 44px 0 0; text-align: left; }
+  .home-nav + footer{ margin-top: 16px; }
+  .home-link{
+    display: inline-block;
+    padding: 6px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--curtain);
+    text-decoration: none;
+  }
+  .home-link:hover{ color: var(--curtain-dark); text-decoration: underline; }
+
   [hidden]{ display:none !important; }
 
   @media (prefers-reduced-motion: reduce){
@@ -1452,6 +1466,10 @@
 
     <button type="button" class="back-link back-link-bottom" data-back>&larr; Back to the tool</button>
   </div>
+
+  <nav class="home-nav" aria-label="Site">
+    <a class="home-link" href="https://gendairesearch.com">&larr; Back to homepage</a>
+  </nav>
 
   <footer>
     Built with Claude — Claude's own interpretation of academic theorizing on AI and "doing gender" in organizations for reflection purposes, not an official or peer-reviewed instrument.

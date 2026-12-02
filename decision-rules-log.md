@@ -1,7 +1,7 @@
 # Casting Call: decision rules log
 
 **Scope:** Path A ("Bring an AI on stage"), Option A ("Have Claude look it up"); since Oct 12 also the design studio (Path B), blank readings, and the wording of the essay and notices. **Since Oct 28 (R25), lookups answer from Claude's general knowledge through the project's Bedrock endpoint; rules below that describe a web search, sources or links are kept as history and marked.**
-**Started:** Oct 8, 2026. **Last updated:** Nov 30, 2026 (R27, R5 revised). Rules are numbered in the order they were decided, so the list in force skips the superseded ones, which are kept further down as history.
+**Started:** Oct 8, 2026. **Last updated:** Dec 1, 2026 (R28). Rules are numbered in the order they were decided, so the list in force skips the superseded ones, which are kept further down as history.
 
 ---
 
@@ -411,6 +411,37 @@ These are the rules the main page follows. Where a line says "Revised Oct 9, 202
 - **Left alone on purpose:** the sentence "This tool only assesses AI assistants, agents and chatbots"; the word "assistant" without "AI" before it (for example "A scheduling assistant…" in the essay, "Alexa voice assistant" in the instructions, and reference titles such as "personal digital assistants"); older log entries that quote the old wording (R5, R8 and the changelog), which stay as history.
 - **File after this change:** `index.html`, 178614 bytes, SHA-256 `827406499cb90dbef1658b910092bff087d34a82632089270da504aa6a7afb23` (before: 178634 bytes, `36cf8986133a80f7ee53509ac36a869c8a8169bb8089fea5152f41eb7f21a22e`).
 
+### R28. A "Back to homepage" link is on every screen (ALL-07)
+
+- **Rule:** A small link, "← Back to homepage", goes to https://gendairesearch.com. It sits at the left, just above the thin line and the "Built with Claude" statement at the foot of the page. It is outside the opening notice, the tool and the "How this tool works" page, so it shows on all three. It opens in the same tab (no `target`). Nothing else on the page changed, and no script or instruction to Claude changed.
+- **Why:** Elizabeth Sullivan reported on Oct 28 that once a tool is open there is no way back to the landing page or the other tool (tracker item ALL-07, prioritized high on Nov 13, difficulty Easy, listed for both tools). The tracker's suggested fix is a small link in each tool back to gendairesearch.com; the link follows that. Where it sits and what it says were chosen in review on Dec 1. The link was tried in the flow above the title, then pinned in the top-left corner, then moved to the foot; four wordings were tried (see Considered, not built) and "Back to homepage" was kept. [Authors: add their reason for the foot position and the wording here if it should be on record. None was given in review.]
+- **What changed (one file, `index.html`, 18 lines added, none removed or changed):**
+
+  | Where | Before | After |
+  | --- | --- | --- |
+  | Styles, after the `footer` rule | none | `.home-nav`, `.home-link` and `.home-link:hover` (14 lines): 12px mono type, `var(--curtain)` red, underline and `var(--curtain-dark)` on hover, 44px of space above, left-aligned |
+  | Markup, just before `<footer>` | none | `<nav class="home-nav" aria-label="Site"><a class="home-link" href="https://gendairesearch.com">&larr; Back to homepage</a></nav>` (4 lines) |
+  | Space above the footer's thin line | 52px | 16px, only where the link is directly above the footer (`.home-nav + footer`); the footer's other styles are unchanged |
+
+- **Where it shows:** the tool is one page that swaps views, with no routes. `#noticeGate`, `#mainContent` (path select, Path A, Path B, results) and `#methodPage` are siblings of the link, so none of them can hide it. There is no shared header to put it in (the masthead belongs to the notice and the tool only), so it was placed beside the footer, which is also outside every view.
+- **Enforced by:** the page's markup and styles only. Instructions to Claude changed: no. Scoring, code, limits, output format and prompt text did not change.
+- **Checks performed (Dec 1, 2026; details in Test results):**
+  - Line by line against the repo's `index.html`: 18 lines added, 0 removed, 0 changed. With the two inserted blocks cut out, the file is byte-identical to the original. The inline script is byte-identical and parses (`node --check`). Tag counts match except `nav` (0 to 1) and `a` (6 to 7).
+  - Headless Chromium, 5 widths (1280, 1000, 390, 375, 320 px) by 10 screens (50 checks): the link was present and visible, on one line, above the footer, with the right address; no script or console errors; no network requests beyond the local file. Page width before and after the change was equal in every one of the 50.
+  - Click and Enter both request `https://gendairesearch.com/` once, in the same tab, with no new tab; Tab reaches the link and shows the page's existing 3px focus outline; hover darkens and underlines it.
+  - Contrast of the link against the page's paper colour: 7.99:1 (hover 10.82:1).
+  - The page with the link removed renders the same as the original at the notice and in the tool; the only computed style that differs is the footer's top margin (row 3 above).
+  - The hosted preview copy, read back, is byte-identical to the file.
+- **Not measured:**
+  - **Where the link lands on the real site.** The sandbox could not reach gendairesearch.com. The check stopped the request after seeing it was made. Whether the root address is the landing page ALL-07 means is taken from the tracker's own wording and not confirmed (open item 61).
+  - Browsers other than Chromium (Firefox and WebKit were not installed here), real phones, a screen reader, print.
+  - Whether people find a link at the foot of long pages (open item 62). The reporter has not seen it.
+  - No lookup, reading or avatar call was run; none was changed.
+  - The other tool and the landing page (not in this repo; open item 60).
+- **Left alone on purpose:** the sideways scroll at phone widths (open item 55; same before and after); the footer text; the existing "← Back to the tool" button on the methodology page; all page wording; `README.md`; older log entries (only open item 55 got a dated note).
+- **Seen, not changed:** the link is 31px tall (above the 24px minimum in WCAG 2.2 level AA, below the 44px often advised for touch; open item 63). The focus outline is the page's own gold, about 2.9:1 against the paper, as before.
+- **File after this change:** `index.html`, 179217 bytes, SHA-256 `cc9ab8055ad5c381fde520c33fd6dc7cb5f57366a15ced9ae9477cbb1175b639` (before: 178614 bytes, `827406499cb90dbef1658b910092bff087d34a82632089270da504aa6a7afb23`).
+
 ## How each marker is judged (unchanged framework)
 
 These are judgment calls applied consistently, not a database lookup. In Option A, Claude makes them; in Option B, the person types and Claude judges on leaving the field (pronouns are the exception: a simple text match, no judgment).
@@ -540,11 +571,15 @@ Each of these was in force at one time. They are kept so the reasoning is not lo
 52. **Resolved in the code Oct 28 (R25); one check left.** The lookup no longer asks for a web search, and all three calls go to the project's endpoint, so the notice and the code now agree. Still to confirm once the endpoint is live: that the notice's sentence ("handled under university agreements for AI services and isn't used to train models") holds for the route IT sets up.
 53. **Real-Claude checks for R25, waiting on IT's endpoint (Oct 28).** Run Siri and Alexa (recognized), Stan and Poke (not recognized in CC-22) and a made-up name; confirm Stan, Poke and the made-up name get the not-recognized note and no scores, and that Siri's and Alexa's designer, organization-diversity and adaptiveness rows still show. Also worth re-running the stability tests: every earlier one used a web search, so scores from general knowledge are not directly comparable.
 54. **Ask IT about the endpoint's rate limit (Oct 29, R26).** Does it count per IP address? If so, people on one network (a home router, a campus or office) share one allowance, and the design studio sends up to three calls per entry. Also: what is the limit, and does a 429 carry a `Retry-After` header? The page's pauses (4 to 6 seconds before one retry, 30 seconds after a second busy reply) are guesses until then. Vanessa's report of readings often failing on one home Wi-Fi (Oct 28) fits busy errors, but only the server logs for that session can confirm it.
-55. **The page scrolls sideways a little at phone width (found Oct 29, not yet fixed).** At 390 px the page is 409 px wide because the essay's citations are set not to wrap (`.essay .cite { white-space: nowrap; }`), and one long citation runs past the edge. Present before CC-26 as well. A one-line fix is to let citations wrap on narrow screens; not done, because it was outside CC-27.
+55. **The page scrolls sideways a little at phone width (found Oct 29, not yet fixed).** At 390 px the page is 409 px wide because the essay's citations are set not to wrap (`.essay .cite { white-space: nowrap; }`), and one long citation runs past the edge. Present before CC-26 as well. A one-line fix is to let citations wrap on narrow screens; not done, because it was outside CC-27. **Re-measured Dec 1, 2026 (R28):** unchanged by the home link. The page is wider than the screen by 19 px at 390 px, 34 px at 375 px and 89 px at 320 px, on the tool screens only (not on the opening notice or the methodology page), the same with and without the link. At 375 px the one element past the edge is a `.cite` span with `white-space: nowrap`, as described above.
 56. **The lookup check after the ALL-06 wording change has not been run (Nov 30, 2026, R27).** Run one lookup (Siri or Alexa, which have earlier results to compare with) on the live site once the edited file is deployed, and confirm the answer parses, every section fills in, there is no "cut off" note, and the codes match the earlier runs. If the codes move, repeat enough runs to tell wording from chance, as was done for CC-13.
 57. **The changelog and the file do not line up (found Nov 30, 2026).** The last changelog entry (2026-10-29, third change) gives SHA-256 `25a4ea9c…`; the repo's `index.html` before R27 was `36cf8986…` (178634 bytes). At least one change between those two is not in the changelog. Someone who knows what changed after Oct 29 should add it, or the entry above should say it is the first to be logged since.
 58. **ALL-06 is not finished everywhere.** It also covers the landing page, which is not in this repo; its part 2 (the added sentence) was marked done on Oct 30, but the "AI agent" wording on the landing page was not looked at here. The instruction to re-run one lookup is still open (item 56).
 59. **"Product (an AI agent, agent or chatbot)" now repeats the word "agent".** It was a literal swap. Whether to reword it to "an AI agent or chatbot" is for the authors; a change to this line is a change to what Claude is sent, so it would need the lookup check too.
+60. **ALL-07 is not finished everywhere (Dec 1, 2026, R28).** It says "both tools", and the landing page is also named in the report. Only Casting Call's `index.html` has the link. The other tool and the landing page are not in this repo and were not looked at. Each needs its own link, and a way back that reaches the other tool if that is still wanted (the tracker's suggested fix covers only a link to gendairesearch.com).
+61. **The link has not been clicked on the live site (Dec 1, 2026, R28).** After the edited file is deployed, open https://gendairesearch.com/casting-call/, click "← Back to homepage" on the opening notice, the tool and the methodology page, and confirm it lands on the page ALL-07 means, in the same tab. The only check so far was that a click asks for `https://gendairesearch.com/`.
+62. **Is a link at the foot found?** (Dec 1, 2026, R28). On the tool screens the link comes after the whole page, so on a phone it takes a long scroll to reach. The foot was chosen in review over the top. If Elizabeth Sullivan or testers still say there is no way back, add a second link near the top; it was offered and not built.
+63. **Browsers, touch size and assistive tech (Dec 1, 2026, R28).** Only Chromium was run (Firefox and WebKit were not installed in the sandbox). The link is 31 px tall; padding can go up if testers miss it on a phone. No screen reader was used.
 
 ---
 
@@ -911,6 +946,41 @@ No live lookups were run. Page checks only, on a local copy in headless Chromium
 - **Click-through:** opening notice, Path A, Option A, lookup panel and "Look it up" button appeared; intro, "Why bother" and the folded "Where the content comes from" sentence each showed the new wording; zero script or console errors.
 - **Not run:** the lookup, Path B, the manual sheet, phone width, any browser but Chromium (open items 56 and 57).
 
+### ALL-07 home-link check (Dec 1, 2026)
+
+No live lookups were run. Page checks on local copies in headless Chromium (original and edited file side by side, same steps), plus file checks. The raw output is in `checks-log.txt`, handed over with the proposed changes and not committed; the figures below are from it.
+
+**File checks**
+
+- **Identity:** the repo's `index.html` (clone of `main`, commit `c5b475c`) is 178614 bytes, SHA-256 `827406499cb90dbef1658b910092bff087d34a82632089270da504aa6a7afb23`. The edited file is 179217 bytes, `cc9ab8055ad5c381fde520c33fd6dc7cb5f57366a15ced9ae9477cbb1175b639`.
+- **Line by line:** 2880 lines before, 2898 after: 18 added (two blocks, after old lines 738 and 1454), 0 removed, 0 changed.
+- **Everything else unchanged:** with the two added blocks cut out, the edited file equals the original byte for byte. No CRLF in either; 173 non-ASCII characters in both.
+- **Script:** the page's one inline script is byte-identical to the original and passes `node --check`.
+- **Tags (open/close):** `div` 166/166, `details` 12/12, `p` 100/100, `section` 10/10, `button` 21/21, `header` 2/2, `footer` 1/1, same as before; `nav` 0 to 1/1 and `a` 6 to 7/7.
+- **Link facts:** one `home-link`; `href="https://gendairesearch.com"` once; no `target` or `rel`; "Back to homepage" appears once; `gendairesearch.com` appears twice in the file (the existing endpoint and the new link). No dark-mode styles and no browser storage in either file.
+- **Contrast against the paper (#EDE6D5):** link #7A2331 7.99:1; hover #591620 10.82:1. For comparison, the footer text is 3.29:1 and the page's gold focus outline 2.88:1 (both existing, unchanged).
+- **Hosted preview:** read back after publishing; byte-identical to the edited file.
+
+**Browser checks, Chromium, original against edited, 5 widths by 10 screens**
+
+Widths: 1280, 1000, 390, 375, 320 px. Screens: (1) opening notice, (2) path select, (3) Path A mode select, (4) Option A panel, (5) Option B sheet, (6) Path A worked-example results, (7) Path B, (8) methodology page, (9) methodology page with three folds open, (10) back on the tool.
+
+- **Result:** 50 of 50 passed. In each, the link was present and visible, one line (31 px tall, 147 px wide), above the footer's thin line (16 px gap), with the address `https://gendairesearch.com/`.
+- **Clearance:** 44 px between the last visible block and the link on the notice, the tool and the methodology page, at 1280 and 375 px.
+- **Page length:** 38 to 39 px longer in every view (44 + 31 added, 36 taken from the footer's margin).
+- **Sideways scroll, original / edited:** 0/0 at 1280 and 1000 px; 19/19 at 390 px, 34/34 at 375 px and 89/89 at 320 px on screens 2 to 7 and 10, and 0/0 on screens 1, 8 and 9. Unchanged by the link (open item 55). At 375 px the element past the edge is one `.cite` span set to `nowrap`.
+- **Errors:** 0 script or console errors, original and edited. 0 network requests other than the local file, original and edited.
+- **Same page apart from the link:** with `nav.home-nav` removed, the rendered page equals the original's at the notice and after entering the tool. Of five spot-checked blocks (masthead, title, notice, footer, stage) the only computed style that differs is the footer's top margin, 52 px to 16 px.
+
+**Interaction checks (1280 px)**
+
+- **Keyboard:** Tab and Shift+Tab reach the link; focus shows the page's existing outline, solid 3px, rgb(169, 129, 47), offset 2px.
+- **Hover:** colour rgb(122, 35, 49) with no underline at rest; rgb(89, 22, 32) with underline on hover.
+- **Click:** one navigation request, to `https://gendairesearch.com/` (the request was stopped, so the real site was not loaded); no new tab or window.
+- **Enter on the focused link:** the same single request.
+
+**Not run:** the lookup, readings and avatar calls; the live site; Firefox and Safari engines (not installed); real phones; a screen reader; print (open items 60 to 63).
+
 ---
 
 ## Considered, not built
@@ -951,6 +1021,14 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 - Rewording the lookup line to "an AI agent or chatbot" so "agent" is not said twice (undecided, open item 59).
 - Rewriting older log and changelog entries that quote "AI assistant" (they record what was true then; kept as history).
 - Running the check lookup straight against Anthropic's API instead of the project's endpoint (not built: it would not test the endpoint, the model or the settings the tool really uses).
+- **The link at the top of the page (built as a preview Dec 1, 2026, replaced the same day).** First in the flow above the title, then pinned in the top-left corner with the title moved down to make room. Both were replaced when the foot was asked for. A second link near the top as well was offered and not built (open item 62).
+- **Other wordings (tried Dec 1, 2026):** "← gendairesearch.com" (the first version), "← Back to: gendairesearch.com", "← Back to gendairesearch.com homepage". "← Back to homepage" was kept. The concern raised in review was that "homepage" could be read as the tool's own start screen; the shorter wording was preferred anyway.
+- **Opening the link in a new tab (not built).** It is a way back, so it opens in the same tab. This was a drafting choice, not something the person asking decided.
+- **A shared header or navigation component (not built).** The page has none; the masthead is shown only on the notice and the tool, so the link sits beside the footer instead.
+- **Fixing the sideways scroll at phone widths while in the file (not built).** Outside ALL-07; open item 55.
+- **A link to the other tool (not built).** The report mentions it, but the tracker's suggested fix is only a link to the home page, and the other tool is not in this repo.
+- **Adding the link to the landing page and the other tool in this change (not possible here).** Not in this repo (open item 60).
+- **Changing `README.md`, the page's wording, or rewriting older log entries (not done).** Not needed for ALL-07; open item 55 only got a dated re-measure note.
 
 ---
 
@@ -1041,6 +1119,7 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 | 80 | Opening notice: bold data line restored as the first paragraph ("Information you enter into these tools (e.g., your responses, conversations, and the figures produced) may be saved. What you enter is processed by Anthropic's Claude."); sign-in sentence and model-training paragraph still removed | R23 (revised) |
 | 81 | Opening notice, "On the data you put in": "what you type stays in this conversation" became "what you type stays in this browser" | R23 (revised) |
 | 82 | "AI assistant" became "AI agent" in the intro, the "Why bother" paragraph, the "How this tool works" folded section, the instructions to Claude and the line sent with each lookup; the sentence "This tool only assesses AI assistants, agents and chatbots" kept as it was. Page checked in a headless browser with no errors; the lookup check after the change to Claude's instructions not yet run (open item 56); `index.html` 178634 to 178614 bytes | R27, R5 |
+| 83 | ALL-07: a small "← Back to homepage" link to https://gendairesearch.com added at the left, just above the footer's thin line, outside every screen so it shows on the opening notice, the tool and "How this tool works"; opens in the same tab; the space above the footer line 52 px to 16 px; 18 lines added to `index.html`, none removed; no script or instruction to Claude changed; 50 of 50 browser screen checks (5 widths by 10 screens, Chromium), file checks and interaction checks passed; hosted preview byte-identical; the link not yet clicked on the live site and the other tool and landing page still owed (open items 60 to 63); `index.html` 178614 to 179217 bytes | R28 |
 
 ---
 
@@ -1059,4 +1138,5 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 - For the submission, the authors' names, affiliations and emails are removed from the visible page (R18), and the working paper is cited as "Authors" (R24).
 - In the design studio, Claude reads the job and the name and proposes an avatar, with Path A's scoring; the readings Claude fills in start blank in both paths and count exactly as the old defaults did, so Path A's scoring and results are unchanged; the essay and notices say who makes each reading (R19 to R21).
 - The opening notice opens with a bold line saying what you enter may be saved and is processed by Anthropic's Claude; it has no sign-in or model-training paragraphs, and says lookups are handled under university agreements for AI services and aren't used to train models (R23).
+- A small "← Back to homepage" link to https://gendairesearch.com sits at the left, just above the footer line, on every screen (opening notice, tool, "How this tool works"); it opens in the same tab (R28).
 - Markers and behaviors are judgment calls made by Claude, not a database lookup.

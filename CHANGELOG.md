@@ -4,6 +4,42 @@ All changes below are to `index.html`. Until 2026-10-28 it was the build that ke
 web search; since then it is the Bedrock build, which answers from Claude's general knowledge
 (see that entry). It was called `casting-call.html` until 2026-10-06.
 
+## 2026-12-01: A "Back to homepage" link on every page (ALL-07)
+
+Elizabeth Sullivan reported on Oct 28 that once you open the tool there is no way back to the
+gendairesearch.com home page (tracker item ALL-07, high priority, listed for both tools). This is the
+Casting Call half of it.
+
+What people see: a small link, "← Back to homepage", at the left near the bottom of the page, just
+above the thin line and the "Built with Claude" note. It goes to https://gendairesearch.com and opens
+in the same tab. It uses the page's own small type and dark red. It shows on all three screens: the
+opening notice, the tool itself (both paths and the results) and the "How this tool works" page.
+The gap between the link and the thin line is smaller than the gap that was there before (16 px
+instead of 52 px); nothing else on the page moved or changed.
+
+How the wording and place were picked: in review, the link was tried at the top of the page (above
+the title, then pinned in the top-left corner) and moved to the bottom. Four wordings were tried
+("← gendairesearch.com", "← Back to: gendairesearch.com", "← Back to gendairesearch.com homepage",
+"← Back to homepage") and the last was kept. The reasons are in `decision-rules-log.md` (R28).
+
+Checks done: the whole file was compared line by line with the file before: 18 lines added, none
+removed or changed, and the page's own program code is identical. In a test browser (Chrome engine)
+at five screen widths, from a small phone to a desktop, across ten different screens, the link was
+there every time, on one line, above the thin line, and no errors appeared. Clicking it, or pressing
+Enter on it, asks for https://gendairesearch.com in the same tab; Tab reaches it and it shows the
+page's usual gold outline. The full list is in the log's test results.
+
+NOT checked: where the link lands on the real site (the test machine could not reach
+gendairesearch.com); Firefox or Safari; a real phone; a screen reader. The Claude features
+(lookup, readings, avatar) were not changed and were not run. The other tool and the landing page
+are not in this repo, so they still need their own link (open item 60).
+
+Seen but not changed: on a phone the tool screens scroll sideways a little (open item 55). It is the
+same with and without the link.
+
+`index.html` before this change: 178614 bytes, SHA-256 `827406499cb90dbef1658b910092bff087d34a82632089270da504aa6a7afb23`.
+`index.html` after this change: 179217 bytes, SHA-256 `cc9ab8055ad5c381fde520c33fd6dc7cb5f57366a15ced9ae9477cbb1175b639`.
+
 ## 2026-11-30: "AI assistant" is now "AI agent" (ALL-06)
 
 Vanessa asked on Oct 29 that the tools say "AI agent" instead of "AI assistant" (tracker item
