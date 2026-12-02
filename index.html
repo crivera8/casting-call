@@ -895,7 +895,7 @@
         <div class="marker-row" data-kind="pronouns">
           <div class="mr-input">
             <label for="f-pronouns-text">Pronouns</label>
-            <input type="text" id="f-pronouns-text" placeholder="e.g. she/her, he/him, they/them, it">
+            <input type="text" id="f-pronouns-text" placeholder="e.g. she/her, they/them">
           </div>
           <div class="mr-gender">
             <label for="f-pronouns">Gender coding</label>
@@ -915,7 +915,7 @@
         <div class="marker-row" data-kind="voice">
           <div class="mr-input">
             <label for="f-voice-text">Voice</label>
-            <input type="text" id="f-voice-text" placeholder="e.g. high-pitched, warm customer-service tone">
+            <input type="text" id="f-voice-text" placeholder="e.g. warm, high-pitched">
           </div>
           <div class="mr-gender">
             <label for="f-voice">Gender coding</label>
@@ -934,7 +934,7 @@
         <div class="marker-row" data-kind="imagery">
           <div class="mr-input">
             <label for="f-imagery-text">Avatar / imagery</label>
-            <input type="text" id="f-imagery-text" placeholder="e.g. blue circular light ring, no human features">
+            <input type="text" id="f-imagery-text" placeholder="e.g. blue light ring">
           </div>
           <div class="mr-gender">
             <label for="f-imagery">Gender coding</label>
@@ -960,7 +960,7 @@
         <div class="marker-row task-row" data-kind="task">
           <div class="mr-input">
             <label>Task / activity</label>
-            <input type="text" class="task-text" placeholder="e.g. scheduling and note-taking">
+            <input type="text" class="task-text" placeholder="e.g. scheduling">
           </div>
           <div class="mr-gender">
             <label>Gender coding</label>
@@ -982,7 +982,7 @@
         <div class="marker-row" data-kind="comportment">
           <div class="mr-input">
             <label for="f-comportment-text">Manner / tone</label>
-            <input type="text" id="f-comportment-text" placeholder="e.g. direct and to the point, or warm and apologetic">
+            <input type="text" id="f-comportment-text" placeholder="e.g. direct, or warm">
           </div>
           <div class="mr-gender">
             <label for="f-comportment">Gender coding</label>
@@ -1012,7 +1012,7 @@
       </div>
       <div class="field">
         <label for="f-adaptive-notes">Notes on adaptiveness <span class="hint">(optional — what you're basing this on)</span></label>
-        <textarea id="f-adaptive-notes" placeholder="e.g. reporting describes it becoming more apologetic after repeated pushback..."></textarea>
+        <textarea id="f-adaptive-notes" placeholder="e.g. more apologetic after pushback"></textarea>
       </div>
     </fieldset>
 
@@ -1029,7 +1029,7 @@
       </div>
       <div class="field">
         <label for="f-designer-notes">Notes on the director <span class="hint">(optional)</span></label>
-        <textarea id="f-designer-notes" placeholder="e.g. built by an in-house product team; no individual designer named publicly..."></textarea>
+        <textarea id="f-designer-notes" placeholder="e.g. in-house team; no named designer"></textarea>
       </div>
       <div class="field">
         <label for="f-org-diversity">Org-level gender data, if you have it <span class="hint">— background context, not evidence about this specific decision</span></label>
@@ -1043,7 +1043,7 @@
       </div>
       <div class="field">
         <label for="f-org-diversity-notes">Figures / source <span class="hint">(optional)</span></label>
-        <textarea id="f-org-diversity-notes" placeholder="e.g. 2025 DEI report: 34% women company-wide, 16% in technical roles (source: company report)"></textarea>
+        <textarea id="f-org-diversity-notes" placeholder="e.g. 34% women company-wide (company report)"></textarea>
       </div>
     </fieldset>
 
@@ -1095,7 +1095,7 @@
       <legend><span class="step">A</span> The job <span class="legend-sub">the markers below are judged against this</span></legend>
       <div class="field">
         <label for="d-tasks">What will it mostly do?</label>
-        <input type="text" id="d-tasks" placeholder="e.g. scheduling and note-taking, or financial modeling">
+        <input type="text" id="d-tasks" placeholder="e.g. scheduling, note-taking">
       </div>
       <div class="field">
         <label for="d-task-type">How that work typically gets coded (Claude's reading)</label>
@@ -1206,11 +1206,11 @@
       <legend><span class="step">E</span> You, the director</legend>
       <div class="field">
         <label for="d-director">Who's actually making these calls?</label>
-        <input type="text" id="d-director" placeholder="e.g. your name/role, or the team">
+        <input type="text" id="d-director" placeholder="e.g. your name or team">
       </div>
       <div class="field">
         <label for="d-director-notes">What assumptions might you be bringing in without noticing? <span class="hint">(optional)</span></label>
-        <textarea id="d-director-notes" placeholder="e.g. our team defaults to a female voice for anything customer-facing, unless someone pushes back..."></textarea>
+        <textarea id="d-director-notes" placeholder="e.g. we default to a female voice"></textarea>
       </div>
       <div class="callout">Per the model, three things constrain a director's choices whether they notice or not: your own gender attitudes, your authority to make a less "expected" design stick even under pushback, and the training data or examples you're limited to. Naming these honestly is most of the work.</div>
     </fieldset>

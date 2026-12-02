@@ -4,6 +4,59 @@ All changes below are to `index.html`. Until 2026-10-28 it was the build that ke
 web search; since then it is the Bedrock build, which answers from Claude's general knowledge
 (see that entry). It was called `casting-call.html` until 2026-10-06.
 
+## 2026-12-01: The gray example text in the boxes no longer gets cut off (CC-31)
+
+Elizabeth Sullivan reported on Oct 28 that the gray example text that shows in a box before you
+type was cut off, with no way to see the rest (tracker item CC-31, listed for after Nov 1, Casting
+Call only). The fix the tracker suggests is to shorten the examples so they fit, and that is what
+this does.
+
+What people see: eleven examples are shorter. The boxes themselves, the wording around them and
+everything the tool does are the same.
+
+- Pronouns: "e.g. she/her, he/him, they/them, it" is now "e.g. she/her, they/them".
+- Voice: "e.g. high-pitched, warm customer-service tone" is now "e.g. warm, high-pitched".
+- Imagery: "e.g. blue circular light ring, no human features" is now "e.g. blue light ring".
+- Task or activity (Path A): "e.g. scheduling and note-taking" is now "e.g. scheduling".
+- Manner (comportment): "e.g. direct and to the point, or warm and apologetic" is now "e.g. direct, or warm".
+- Adaptiveness notes: now "e.g. more apologetic after pushback".
+- Designer notes: now "e.g. in-house team; no named designer".
+- Organization diversity notes: now "e.g. 34% women company-wide (company report)".
+- Design studio, tasks: "e.g. scheduling and note-taking, or financial modeling" is now "e.g. scheduling, note-taking".
+- Design studio, director name: "e.g. your name/role, or the team" is now "e.g. your name or team".
+- Design studio, director notes: now "e.g. we default to a female voice".
+
+Three examples were left as they were because they already fit: the product search box, the
+product name and the design studio's working name.
+
+Some detail is gone from the shorter versions (for example "he/him" and "it" in the pronouns
+example, and "financial modeling" in the design studio's task example). Whether to keep any of it
+is for the authors; see open item 64 in `decision-rules-log.md`. The reasoning is in R29.
+
+How it was done: the first pass shortened nine examples. The Task or activity box was then pointed
+out as missed, and was shortened. A measurement of every box then showed that box was still cut off
+at desktop width (it sits in a narrow column) and the design studio's director name box was cut off
+on the smallest phone width, so both were shortened again.
+
+Checks done: the whole file was compared line by line with the file before: 11 lines changed, none
+added or removed, and each differs only in the gray example text. With that text blanked in both
+files, the two files are identical. The page's own program code is identical and still parses; tag
+counts are unchanged. In a test browser (Chrome engine), at five screen widths from a small phone to
+a desktop, all 14 boxes that have example text were measured. In the file before, 5 boxes were cut
+off at desktop widths, 6 at 390 px, 7 at 375 px and 11 at 320 px. In the new file, none were, at any
+of the five widths. No errors appeared. The copy on the hosted preview is byte-for-byte the new file.
+The per-box figures are in the log's test results.
+
+NOT checked: how it looks on a real phone or in Firefox or Safari; larger text sizes set on a
+device; whether Elizabeth Sullivan's own screen is fixed (she has not seen it yet; open item 66).
+The measurement is an estimate from the test browser's font, not a look at screenshots. Two boxes
+fit with little room to spare (the product name box at desktop width, 98% full; the working-name
+box at 320 px, 96% full; open item 65) and were not changed. No lookup was run and nothing sent to
+Claude was changed. The tracker item was not ticked.
+
+`index.html` before this change: 179217 bytes, SHA-256 `cc9ab8055ad5c381fde520c33fd6dc7cb5f57366a15ced9ae9477cbb1175b639`.
+`index.html` after this change: 178868 bytes, SHA-256 `7ed86d268a547b2681adc1b78bdffbae34fdf0a92877c42f9e6dd2d8e004c2e9`.
+
 ## 2026-12-01: A "Back to homepage" link on every page (ALL-07)
 
 Elizabeth Sullivan reported on Oct 28 that once you open the tool there is no way back to the

@@ -1,7 +1,7 @@
 # Casting Call: decision rules log
 
 **Scope:** Path A ("Bring an AI on stage"), Option A ("Have Claude look it up"); since Oct 12 also the design studio (Path B), blank readings, and the wording of the essay and notices. **Since Oct 28 (R25), lookups answer from Claude's general knowledge through the project's Bedrock endpoint; rules below that describe a web search, sources or links are kept as history and marked.**
-**Started:** Oct 8, 2026. **Last updated:** Dec 1, 2026 (R28). Rules are numbered in the order they were decided, so the list in force skips the superseded ones, which are kept further down as history.
+**Started:** Oct 8, 2026. **Last updated:** Dec 1, 2026 (R29). Rules are numbered in the order they were decided, so the list in force skips the superseded ones, which are kept further down as history.
 
 ---
 
@@ -442,6 +442,44 @@ These are the rules the main page follows. Where a line says "Revised Oct 9, 202
 - **Seen, not changed:** the link is 31px tall (above the 24px minimum in WCAG 2.2 level AA, below the 44px often advised for touch; open item 63). The focus outline is the page's own gold, about 2.9:1 against the paper, as before.
 - **File after this change:** `index.html`, 179217 bytes, SHA-256 `cc9ab8055ad5c381fde520c33fd6dc7cb5f57366a15ced9ae9477cbb1175b639` (before: 178614 bytes, `827406499cb90dbef1658b910092bff087d34a82632089270da504aa6a7afb23`).
 
+### R29. The gray example text in the boxes fits the box (CC-31)
+
+- **Rule:** The gray example text that shows in an empty box (the `placeholder` text) is short enough to be read whole in its box, at the widths tested: 1280, 1000, 390, 375 and 320 px. The text is only an example. It is not a default and is not read by any code. Eleven examples were shortened; three were left as they were.
+- **Why:** Elizabeth Sullivan reported on Oct 28 that the gray example text in the boxes is cut off and there is no way to see the rest (her Casting Call item 3; tracker item CC-31, listed post Nov 1, difficulty Easy; she put it on the post-Nov 1 list herself). The tracker's possible fix is to shorten the examples so they fit the box, and that is what was done. [Authors: add their reason for the particular wording of each example here if it should be on record. None was given.]
+- **What changed (one file, `index.html`, 11 lines changed, none added or removed; only the text inside `placeholder="…"`):**
+
+  | Box | Before | After |
+  | --- | --- | --- |
+  | Pronouns (`f-pronouns-text`) | e.g. she/her, he/him, they/them, it | e.g. she/her, they/them |
+  | Voice (`f-voice-text`) | e.g. high-pitched, warm customer-service tone | e.g. warm, high-pitched |
+  | Imagery (`f-imagery-text`) | e.g. blue circular light ring, no human features | e.g. blue light ring |
+  | Task/activity, Path A (`.task-text`) | e.g. scheduling and note-taking | e.g. scheduling |
+  | Comportment (`f-comportment-text`) | e.g. direct and to the point, or warm and apologetic | e.g. direct, or warm |
+  | Adaptiveness notes (`f-adaptive-notes`) | e.g. reporting describes it becoming more apologetic after repeated pushback... | e.g. more apologetic after pushback |
+  | Designer notes (`f-designer-notes`) | e.g. built by an in-house product team; no individual designer named publicly... | e.g. in-house team; no named designer |
+  | Organization diversity notes (`f-org-diversity-notes`) | e.g. 2025 DEI report: 34% women company-wide, 16% in technical roles (source: company report) | e.g. 34% women company-wide (company report) |
+  | Tasks, design studio (`d-tasks`) | e.g. scheduling and note-taking, or financial modeling | e.g. scheduling, note-taking |
+  | Director name (`d-director`) | e.g. your name/role, or the team | e.g. your name or team |
+  | Director notes (`d-director-notes`) | e.g. our team defaults to a female voice for anything customer-facing, unless someone pushes back... | e.g. we default to a female voice |
+
+  Left as they were because they already fit: the product search box (`searchInput`, “e.g. “Amazon's Alexa””), the product name (`f-name`, “e.g. Claude, Alexa, Watson”) and the design studio's working name (`d-name`, “e.g. a placeholder name is fine”).
+- **How it was found and fixed (three passes, all Dec 1, 2026):** first the nine long examples were shortened; the Task/activity box was then pointed out as missed and its example was shortened; a measurement of every box in a browser then showed that box was still cut off at desktop width, and that the Director name box was cut off at 320 px. Both were shortened again. The Task/activity example is now one task (“e.g. scheduling”) because the box sits in a narrow column (170 px at desktop width) and a row holds one task.
+- **Enforced by:** the page's markup only. No script, style, scoring, limit, output format or instruction to Claude changed. The page shows the same boxes at the same size; only the example text is shorter.
+- **Instructions to Claude changed:** no.
+- **Checks performed (Dec 1, 2026; details in Test results; raw figures in `cc-31-checks-log.txt`):**
+  - Line by line against the repo's `index.html`: 11 lines differ, the line count is the same (2898), and the size fell by 349 bytes. With the text inside `placeholder="…"` blanked in both files, the two are identical.
+  - The page's one inline script is byte-identical to the original and passes `node --check`. Tag counts (`div`, `details`, `p`, `section`, `button`, `textarea`, `input`, `label`, `span`, `a`, `nav`) match the original.
+  - Headless Chromium, 5 widths (1280, 1000, 390, 375, 320 px) by all 14 boxes that have example text, measured in the repo's file and the edited file: boxes where the example did not fit went from 5, 5, 6, 7 and 11 to 0, 0, 0, 0 and 0. No script or console errors in either file at any width.
+  - The hosted preview, read back after the last edit, is byte-identical to the edited file.
+- **Not measured:**
+  - **The way it was measured is an estimate, not a look at the screen.** For a one-line box, the example's width (measured with the browser's text measurer in the box's own font) was compared with the space inside the box. For a taller box, the example was laid out in a hidden copy of the same width and its height compared with the box's. No screenshots were compared, and the sandbox's font stands in for each person's own.
+  - How the example looks on a real phone, in Firefox or Safari (not installed here), with larger text sizes set in the device, or with a screen reader. The boxes with the least room left (`f-name` at 98% of its width at 1280 and 1000 px; `d-name` at 96% at 320 px) could cut off in a wider font (open item 65).
+  - Which boxes Elizabeth Sullivan meant, and on what device. The report says “the boxes”; every box with example text was checked.
+  - Whether the shorter examples still help people. Some detail was dropped (open item 64).
+  - No lookup, reading or avatar call was run; none was changed.
+- **Left alone on purpose:** the product search box, `f-name` and `d-name` (they fit); the boxes' size and the textareas' height; the sideways scroll at phone widths (open item 55); all page wording other than the example text; the tracker item (not ticked; the tracker is not in this repo).
+- **File after this change:** `index.html`, 178868 bytes, SHA-256 `7ed86d268a547b2681adc1b78bdffbae34fdf0a92877c42f9e6dd2d8e004c2e9` (before: 179217 bytes, `cc9ab8055ad5c381fde520c33fd6dc7cb5f57366a15ced9ae9477cbb1175b639`).
+
 ## How each marker is judged (unchanged framework)
 
 These are judgment calls applied consistently, not a database lookup. In Option A, Claude makes them; in Option B, the person types and Claude judges on leaving the field (pronouns are the exception: a simple text match, no judgment).
@@ -580,6 +618,9 @@ Each of these was in force at one time. They are kept so the reasoning is not lo
 61. **The link has not been clicked on the live site (Dec 1, 2026, R28).** After the edited file is deployed, open https://gendairesearch.com/casting-call/, click "← Back to homepage" on the opening notice, the tool and the methodology page, and confirm it lands on the page ALL-07 means, in the same tab. The only check so far was that a click asks for `https://gendairesearch.com/`.
 62. **Is a link at the foot found?** (Dec 1, 2026, R28). On the tool screens the link comes after the whole page, so on a phone it takes a long scroll to reach. The foot was chosen in review over the top. If Elizabeth Sullivan or testers still say there is no way back, add a second link near the top; it was offered and not built.
 63. **Browsers, touch size and assistive tech (Dec 1, 2026, R28).** Only Chromium was run (Firefox and WebKit were not installed in the sandbox). The link is 31 px tall; padding can go up if testers miss it on a phone. No screen reader was used.
+64. **Review the shorter examples (Dec 1, 2026, R29).** Some detail was dropped to make them fit: “it” and “he/him” from the pronouns example; “no human features” from the imagery example; the 2025 date and the technical-roles figure from the organization-diversity example; “financial modeling” from the design studio's task example; “anything customer-facing, unless someone pushes back” from the director-notes example; and “and note-taking” from the Path A task example. Whether the authors want any of it back (with a longer box, which CC-31 did not do) is theirs to say. A box that teaches the format is also a way to steer answers, so the wording is not neutral.
+65. **Two boxes have little room to spare (Dec 1, 2026, R29).** `f-name` (“e.g. Claude, Alexa, Watson”) uses 98% of its width at 1280 and 1000 px (177 of 181 px) and `d-name` (“e.g. a placeholder name is fine”) 96% at 320 px (203 of 212 px). Both fit here and were not changed. A wider font on a real device could cut them. Shortening either is a one-line change.
+66. **CC-31 has not been confirmed by the person who reported it (Dec 1, 2026, R29).** After the edited file is deployed, Elizabeth Sullivan (or another tester) should open Path A, Path A's manual sheet and the design studio on the device she used, and say whether any example is still cut off. The tracker item was not ticked, and Firefox, Safari, a real phone and larger device text sizes were not checked.
 
 ---
 
@@ -981,6 +1022,37 @@ Widths: 1280, 1000, 390, 375, 320 px. Screens: (1) opening notice, (2) path sele
 
 **Not run:** the lookup, readings and avatar calls; the live site; Firefox and Safari engines (not installed); real phones; a screen reader; print (open items 60 to 63).
 
+### CC-31 placeholder check (Dec 1, 2026)
+
+No live lookups were run. File checks, and a measurement in headless Chromium on local copies of the repo's file and the edited file, same steps for both. The raw figures, per box and per width, are in `cc-31-checks-log.txt`, handed over with the proposed changes and not committed.
+
+**File checks**
+
+- **Identity:** the repo's `index.html` is 179217 bytes, SHA-256 `cc9ab8055ad5c381fde520c33fd6dc7cb5f57366a15ced9ae9477cbb1175b639` (the same file as after ALL-07). The edited file is 178868 bytes, `7ed86d268a547b2681adc1b78bdffbae34fdf0a92877c42f9e6dd2d8e004c2e9`.
+- **Line by line:** 2898 lines before and after; 11 lines changed, 0 added, 0 removed; every changed line differs only inside `placeholder="…"`. With the text inside every `placeholder` blanked in both files, the two files are identical.
+- **Everything else unchanged:** no CRLF in either; 518 non-ASCII characters in both.
+- **Script:** the one inline script is byte-identical to the original and passes `node --check`.
+- **Tags (open/close):** `div` 166/166, `details` 12/12, `p` 100/100, `section` 10/10, `button` 21/21, `textarea` 4/4, `label` 38/38, `a` 7/7, `nav` 1/1, same as before; `input` 13 and `span` 99/98, the same counts as in the original.
+- **Hosted preview:** read back after the last edit; byte-identical to the edited file (SHA-256 `7ed86d26…`).
+
+**Browser measurement, Chromium, repo file against edited file, 5 widths by 14 boxes**
+
+Widths: 1280, 1000, 390, 375, 320 px. All 14 boxes that have example text, shown by un-hiding every hidden part of the page and opening every folded section (so all were measured, including the Path B and manual-sheet boxes). A box counts as cut off when its example is wider than the space inside the box (one-line boxes) or taller than it (textareas).
+
+| Width | Cut off before | Cut off after |
+| --- | --- | --- |
+| 1280 px | 5 (pronouns, voice, imagery, task, comportment) | 0 |
+| 1000 px | the same 5 | 0 |
+| 390 px | 6 (voice, imagery, comportment, org-diversity notes, design-studio tasks, director notes) | 0 |
+| 375 px | 7 (those 6 and adaptiveness notes) | 0 |
+| 320 px | 11 (pronouns, voice, imagery, task, comportment, adaptiveness notes, designer notes, org-diversity notes, design-studio tasks, director name, director notes) | 0 |
+
+- **After the first two passes, not yet clean:** with 10 of the 11 edits in, the Task/activity box was still cut off at 1280, 1000 and 320 px (185 px of text in a 170 px box at desktop width) and the Director name box at 320 px (212 of 212 px, so cut). Those two were shortened and the measurement was repeated; the table above is the repeat.
+- **Least room left, after:** inputs: `f-name` 177 of 181 px at 1280 and 1000 px (98%); `d-name` 203 of 212 px at 320 px (96%); at 390 and 375 px the tightest is 72% and 76%. The four textareas fit in their 34 px of height at 320 px (open item 65).
+- **Errors:** 0 script or console errors, original and edited, at every width.
+
+**Not run:** the lookup, readings and avatar calls; screenshots; Firefox and Safari engines; real phones; larger device text sizes; a screen reader; the live site (open items 64 to 66).
+
 ---
 
 ## Considered, not built
@@ -1029,6 +1101,12 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 - **A link to the other tool (not built).** The report mentions it, but the tracker's suggested fix is only a link to the home page, and the other tool is not in this repo.
 - **Adding the link to the landing page and the other tool in this change (not possible here).** Not in this repo (open item 60).
 - **Changing `README.md`, the page's wording, or rewriting older log entries (not done).** Not needed for ALL-07; open item 55 only got a dated re-measure note.
+- **Making the boxes bigger or the textareas taller instead of shortening the examples (not built).** CC-31's possible fix is to shorten the text. A larger box would keep the longer examples, but it changes the layout, and the Task/activity box sits in a narrow column. Open item 64 notes what was dropped.
+- **Showing the full example some other way (not built):** a tooltip, a line of hint text under the box, or an ellipsis. The report was that the rest cannot be seen; a tooltip does not help on a phone, and hint text adds wording the authors did not ask for.
+- **Changing the three boxes that already fit (not built):** `searchInput`, `f-name` and `d-name`. `f-name` and `d-name` have little room to spare (open item 65).
+- **Keeping “e.g. scheduling and note-taking” in the Task/activity box (tried, then shortened).** It was first changed to “e.g. scheduling, note-taking”, which was still cut off at desktop width, so it became “e.g. scheduling” (R29).
+- **Judging the fit by eye on a few screens instead of measuring every box at five widths (not done).** The first two passes were by eye on the text and missed two boxes; the measurement found them.
+- **Ticking CC-31 done in the tracker (not done).** The tracker is not in this repo and the reporter has not confirmed (open item 66).
 
 ---
 
@@ -1120,6 +1198,7 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 | 81 | Opening notice, "On the data you put in": "what you type stays in this conversation" became "what you type stays in this browser" | R23 (revised) |
 | 82 | "AI assistant" became "AI agent" in the intro, the "Why bother" paragraph, the "How this tool works" folded section, the instructions to Claude and the line sent with each lookup; the sentence "This tool only assesses AI assistants, agents and chatbots" kept as it was. Page checked in a headless browser with no errors; the lookup check after the change to Claude's instructions not yet run (open item 56); `index.html` 178634 to 178614 bytes | R27, R5 |
 | 83 | ALL-07: a small "← Back to homepage" link to https://gendairesearch.com added at the left, just above the footer's thin line, outside every screen so it shows on the opening notice, the tool and "How this tool works"; opens in the same tab; the space above the footer line 52 px to 16 px; 18 lines added to `index.html`, none removed; no script or instruction to Claude changed; 50 of 50 browser screen checks (5 widths by 10 screens, Chromium), file checks and interaction checks passed; hosted preview byte-identical; the link not yet clicked on the live site and the other tool and landing page still owed (open items 60 to 63); `index.html` 178614 to 179217 bytes | R28 |
+| 84 | CC-31: the gray example text in the boxes shortened so it fits: 11 `placeholder` texts changed in `index.html` (pronouns, voice, imagery, comportment, adaptiveness notes, designer notes, organization-diversity notes, Path A task, design studio tasks, director name, director notes); nothing else changed, script byte-identical; measured in Chromium at 5 widths by 14 boxes, cut-off boxes went from 5, 5, 6, 7, 11 to 0 at every width (the first two passes had left the Task/activity box cut off at desktop width and the director name cut off at 320 px; both fixed); hosted preview byte-identical; not seen on a real phone or in Firefox or Safari, and the reporter has not confirmed (open items 64 to 66); `index.html` 179217 to 178868 bytes | R29 |
 
 ---
 
@@ -1139,4 +1218,5 @@ Not measured. Most of the ~21,500 input tokens per lookup is search results fed 
 - In the design studio, Claude reads the job and the name and proposes an avatar, with Path A's scoring; the readings Claude fills in start blank in both paths and count exactly as the old defaults did, so Path A's scoring and results are unchanged; the essay and notices say who makes each reading (R19 to R21).
 - The opening notice opens with a bold line saying what you enter may be saved and is processed by Anthropic's Claude; it has no sign-in or model-training paragraphs, and says lookups are handled under university agreements for AI services and aren't used to train models (R23).
 - A small "← Back to homepage" link to https://gendairesearch.com sits at the left, just above the footer line, on every screen (opening notice, tool, "How this tool works"); it opens in the same tab (R28).
+- The gray example text in each box is short enough to be read whole in its box at the widths tested (320 to 1280 px); it is only an example and nothing reads it (R29).
 - Markers and behaviors are judgment calls made by Claude, not a database lookup.
